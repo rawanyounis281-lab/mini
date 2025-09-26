@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Translator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 90%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .output {
+      margin-top: 15px;
+      padding: 10px;
+      background: #f0f0f0;
+      border-radius: 5px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Mini Translator</h2>
+    <input type="text" id="wordInput" placeholder="اكتب كلمة للترجمة...">
+    
+    <select id="langSelect">
+      <option value="ar-en">عربي → إنجليزي</option>
+      <option value="en-ar">إنجليزي → عربي</option>
+    </select>
+    
+    <button onclick="translateWord()">ترجم</button>
+    
+    <div class="output" id="outputBox">الترجمة ستظهر هنا</div>
+  </div>
+
+  <script>
+    const dictionary = {
+      "مرحبا": "hello",
+      "وداعا": "goodbye",
+      "قطة": "cat",
+      "كلب": "dog",
+      "كتاب": "book",
+      "hello": "مرحبا",
+      "goodbye": "وداعا",
+      "cat": "قطة",
+      "dog": "كلب",
+      "book": "كتاب"
+    };
+
+    function translateWord() {
+      let input = document.getElementById("wordInput").value.trim();
+      let lang = document.getElementById("langSelect").value;
+      let outputBox = document.getElementById("outputBox");
+
+      if (input === "") {
+        outputBox.textContent = "من فضلك اكتب كلمة!";
+        return;
+      }
+
+      if (lang === "ar-en" && dictionary[input]) {
+        outputBox.textContent = dictionary[input];
+      } else if (lang === "en-ar" && dictionary[input]) {
+        outputBox.textContent = dictionary[input];
+      } else {
+        outputBox.textContent = "❌ الكلمة غير موجودة في القاموس الصغير";
+      }
+    }
+  </script>
+</body>
+</html>
